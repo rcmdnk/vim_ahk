@@ -150,6 +150,9 @@ class VimAhk{
     this.State.SetStatusCheck()
     this.SetGroup()
     this.VimHotkey.Set()
+    if (this.GetVal("VimChangeCaretWidth") == 0){
+      this.Caret.Restore()
+    }
   }
 
   Initialize(){

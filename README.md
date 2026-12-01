@@ -200,9 +200,9 @@ set these variables before `Vim := VimAhk(A_LineFile)`.
 >
 > When this option is enabled, the current window briefly loses focus when the mode is changed.
 >
-> If you enable this option and switch to a thick caret in normal mode, then disable the option,
-> the cursor may remain thick.
-> To revert it, re-enable the option, enter insert mode in a supported app (for example WordPad), then disable it again.
+> The caret width is reverted when the option is disabled in the settings or when vim_ahk exits.
+> If the cursor remains thick (e.g. vim_ahk was killed while the caret was thick),
+> re-enable the option, enter insert mode in a supported app (for example WordPad), then disable it again.
 
 ## GUI Option Setting Window
 

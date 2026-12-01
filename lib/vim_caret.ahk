@@ -5,6 +5,10 @@ class VimCaret{
       , "Visual", 10
       , "Insert", 1
       , "Default", 1)
+    ; True once this script has changed the system caret width
+    this.Changed := false
+    ; Do not leave the thick caret behind when the script ends
+    OnExit(ObjBindMethod(this, "OnScriptExit"))
   }
 
   SetCaret(Mode:=""){
@@ -22,10 +26,24 @@ class VimCaret{
       Width := this.caretwidths["Default"]
     }
     this.SetCaretWidth(Width)
+    this.Changed := true
+  }
+
+  ; Revert the caret width changed by SetCaret
+  Restore(DoRefocus := true){
+    if (!this.Changed){
+      return
+    }
+    this.Changed := false
+    this.SetCaretWidth(this.caretwidths["Default"], DoRefocus)
+  }
+
+  OnScriptExit(ExitReason, ExitCode){
+    this.Restore(false)
   }
 
   ; Expects argument "Width" in hex
-  SetCaretWidth(Width){
+  SetCaretWidth(Width, DoRefocus := true){
     CARETWIDTH := Width
     ; SPI := SystemParametersInfo
     SPI_SETCARETWIDTH := 0x2007
@@ -34,7 +52,9 @@ class VimCaret{
     fWinIni := SPIF_UPDATEINIFILE | SPIF_SENDCHANGE
     DllCall("SystemParametersInfo", "UInt", SPI_SETCARETWIDTH, "UInt", 0, "UInt", CARETWIDTH, "UInt", fWinIni)
     ; Switch focus to another window and back to update caret Width
-    this.Refocus()
+    if (DoRefocus){
+      this.Refocus()
+    }
   }
 
   Refocus(){
