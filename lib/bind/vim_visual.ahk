@@ -14,9 +14,21 @@ v::Vim.State.SetMode("Vim_VisualChar")
   SendInput("+{Down}")
 }
 
-#HotIf Vim.IsVimGroup() and (Vim.State.StrIsInCurrentVimMode("Visual"))
-v::Vim.State.SetMode("Vim_Normal")
+#HotIf Vim.IsVimGroup() and (Vim.State.StrIsInCurrentVimMode("Visual")) and !(Vim.State.StrIsInCurrentVimMode("Line"))
+v::Vim.State.SetNormal()
++v::
+{
+  Vim.State.SetNormal()
+  Vim.State.SetMode("Vim_VisualLineFirst")
+  Vim.Move.Zero()
+  SendInput("+{Down}")
+}
 
+#HotIf Vim.IsVimGroup() and (Vim.State.StrIsInCurrentVimMode("VisualLine"))
+v::Vim.State.SetMode("Vim_VisualChar")
++v::Vim.State.SetNormal()
+
+#HotIf Vim.IsVimGroup() and (Vim.State.StrIsInCurrentVimMode("Visual"))
 ; ydc
 y::
 {
