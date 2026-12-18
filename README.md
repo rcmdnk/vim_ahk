@@ -417,13 +417,16 @@ sending the key as is.
 
 ## Testing
 
-Run tests with `tests/run_vimahk_tests.ahk`. It opens Notepad and a Vim window, then starts vim_ahk.
+On Windows with AutoHotkey v2 installed, run `tests\run_tests.bat` from Command Prompt
+(or `.\tests\run_tests.bat` from PowerShell). Pass the path to an AutoHotkey v2
+executable as the first argument if it is installed elsewhere. `build.bat /t`
+runs the same tests before compiling, and GitHub Actions runs them on pull
+requests and pushes to the default branch.
 
-The test system uses `tests/testcases.txt`, which defines keystroke sequences sent to vim_ahk.
-The resulting text in the opened windows is then compared.
-
-These tests can be flaky, so use them as guidance and for path coverage/error checks.
-Run tests with a default INI.
+The smoke tests exercise settings validation and Windows caret width changes
+without driving a foreground application. The files `tests/run_vimahk_tests.ahk`
+and `tests/testcases.txt` are the legacy AutoHotkey v1 desktop comparison
+harness and its inputs; they are not run by the v2 test command.
 
 ## References (Japanese)
 

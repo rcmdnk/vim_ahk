@@ -29,9 +29,6 @@ jobs:
           $p = Start-Process -FilePath .\AutoHotkey\AutoHotkey64.exe -ArgumentList '/ErrorStdOut', '/validate', 'vim.ahk' -Wait -PassThru -NoNewWindow -RedirectStandardOutput validate.log
           Get-Content validate.log
           exit $p.ExitCode
-      - name: Test caret mode changes and restoration
-        shell: pwsh
-        run: |
-          $p = Start-Process -FilePath .\AutoHotkey\AutoHotkey64.exe -ArgumentList '/ErrorStdOut', 'tests/caret_width.ahk' -Wait -PassThru -NoNewWindow -RedirectStandardOutput caret.log -RedirectStandardError caret-error.log
-          Get-Content caret.log, caret-error.log
-          exit $p.ExitCode
+      - name: Run AutoHotkey v2 smoke tests
+        shell: cmd
+        run: tests\run_tests.bat "%CD%\AutoHotkey\AutoHotkey64.exe"
