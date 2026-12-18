@@ -198,7 +198,8 @@ set these variables before `Vim := VimAhk(A_LineFile)`.
 >
 > For most other applications, the caret width is kept as the original width.
 >
-> When this option is enabled, the current window briefly loses focus when the mode is changed.
+> When this option is enabled, the current window briefly loses focus when the mode is changed
+> and the caret width needs to be changed (it is skipped when the width is already the same).
 >
 > The caret width is reverted when the option is disabled in the settings or when vim_ahk exits.
 > If the cursor remains thick (e.g. vim_ahk was killed while the caret was thick),
