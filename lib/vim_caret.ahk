@@ -24,8 +24,23 @@ class VimCaret{
     this.SetCaretWidth(Width)
   }
 
+  ; Returns the current caret width of the system, or "" if it can not be read
+  GetCaretWidth(){
+    SPI_GETCARETWIDTH := 0x2006
+    CARETWIDTH := Buffer(4, 0)
+    if !DllCall("SystemParametersInfo", "UInt", SPI_GETCARETWIDTH, "UInt", 0, "Ptr", CARETWIDTH, "UInt", 0){
+      return ""
+    }
+    return NumGet(CARETWIDTH, 0, "UInt")
+  }
+
   ; Expects argument "Width" in hex
   SetCaretWidth(Width){
+    ; Changing the caret width and refocusing are heavy,
+    ; do nothing if the system already uses the requested width
+    if (this.GetCaretWidth() == Width){
+      return
+    }
     CARETWIDTH := Width
     ; SPI := SystemParametersInfo
     SPI_SETCARETWIDTH := 0x2007
