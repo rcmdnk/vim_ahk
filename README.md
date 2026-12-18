@@ -209,9 +209,8 @@ set these variables before `Vim := VimAhk(A_LineFile)`.
 > To return a field to its automatic value, clear it and click **Apply**. The new widths
 > are used the next time the caret is updated.
 >
-> The original Windows width is restored when this option is disabled or vim_ahk exits.
-> If vim_ahk is forcibly closed, the next launch attempts to restore it before changing
-> the width again.
+> The original Windows width is restored when this option is disabled or vim_ahk exits normally.
+> If vim_ahk is forcibly closed, the last width may remain.
 >
 > If the caret is thinner or thicker than expected, exit vim_ahk and adjust the
 > **Text cursor thickness** slider in **Settings > Accessibility > Text cursor**
