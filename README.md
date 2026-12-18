@@ -201,9 +201,20 @@ set these variables before `Vim := VimAhk(A_LineFile)`.
 > When this option is enabled, the current window briefly loses focus when the mode is changed
 > and the caret width needs to be changed (it is skipped when the width is already the same).
 >
-> The caret width is reverted when the option is disabled in the settings or when vim_ahk exits.
-> If the cursor remains thick (e.g. vim_ahk was killed while the caret was thick),
-> re-enable the option, enter insert mode in a supported app (for example WordPad), then disable it again.
+> vim_ahk uses your Windows caret width as one of its two mode widths. If it is below 5,
+> it is the thin width and 10 is the thick width. Otherwise, 1 is the thin width
+> and your Windows width is the thick width.
+> To override either width, enter 1–20 pixels in **Thin** or **Thick** next to the checkbox
+> on the **Keys** tab. The fields show the calculated widths until you override them.
+> To return a field to its automatic value, clear it and click **Apply**. The new widths
+> are used the next time the caret is updated.
+>
+> The original Windows width is restored when this option is disabled or vim_ahk exits normally.
+> If vim_ahk is forcibly closed, the last width may remain.
+>
+> If the caret is thinner or thicker than expected, exit vim_ahk and adjust the
+> **Text cursor thickness** slider in **Settings > Accessibility > Text cursor**
+> (on Windows 10: **Settings > Ease of Access > Text cursor**).
 
 ## GUI Option Setting Window
 

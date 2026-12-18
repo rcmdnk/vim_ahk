@@ -40,7 +40,16 @@ class VimSetting Extends VimGui{
       x := (InStr(k, "Direct") or InStr(k, "Long") or InStr(k, "Send")) ? "30" : "10"
       this.AddConf("Checkbox", k, "XS+" x " Y+6", this.Vim.GetDescription(k), True)
       this.Obj[k].Value := this.Vim.GetVal(k)
+      if (k == "VimChangeCaretWidth"){
+        this.AddConf("Text", "VimCaretWidthThin", "X+10 YP+2")
+        this.AddConf("Edit", "VimCaretWidthThin", "X+4 YP-3 W36 Number Limit2"
+          , "", True)
+        this.AddConf("Text", "VimCaretWidthThick", "X+8 YP+3")
+        this.AddConf("Edit", "VimCaretWidthThick", "X+4 YP-3 W36 Number Limit2"
+          , "", True)
+      }
     }
+    this.UpdateCaretWidthGuiValues(VimSettingSchema.Values(this.Vim.Conf))
     this.AddConf("Text", "VimJJInterval", "XS+10 Y+15")
     this.AddConf("Edit", "VimJJInterval", "XS+10 Y+5 W70")
     this.AddConf("UpDown", "VimJJInterval", "Range10-1000", this.Vim.GetVal("VimJJInterval"), True)
@@ -124,6 +133,7 @@ class VimSetting Extends VimGui{
       this.Obj[k].Value := Values[k]
     }
     this.Obj["VimTwoLetter"].Value := StrReplace(Values["VimTwoLetter"], this.Vim.GroupDel, "`n", 0, , -1)
+    this.UpdateCaretWidthGuiValues(Values)
     this.Obj["VimJJInterval"].Value := Values["VimJJInterval"]
     this.Obj["VimDisableUnused"].Value := Values["VimDisableUnused"]
     this.Obj["VimIconCheckInterval"].Value := Values["VimIconCheckInterval"]
@@ -143,12 +153,33 @@ class VimSetting Extends VimGui{
     this.ApplicationPanel.LoadValues(Values)
   }
 
+  UpdateCaretWidthGuiValues(Values){
+    this.DisplayedAutomaticCaretWidths := Map()
+    for Key in ["VimCaretWidthThin", "VimCaretWidthThick"] {
+      Value := Values[Key]
+      if (Value == ""){
+        Value := this.Vim.Caret.GetAutomaticWidth(Key == "VimCaretWidthThick")
+        this.DisplayedAutomaticCaretWidths[Key] := Value
+      }
+      this.Obj[Key].Value := Value
+    }
+  }
+
   VimV2Conf(){
     Values := VimSettingSchema.Values(this.Vim.Conf)
     for i, k in this.Vim.CheckBoxes {
       Values[k] := this.Obj[k].Value
     }
     Values["VimTwoLetter"] := this.Obj["VimTwoLetter"].Value
+    for Key in ["VimCaretWidthThin", "VimCaretWidthThick"] {
+      Value := this.Obj[Key].Value
+      ; Display the computed default without saving it as an explicit override.
+      if (this.DisplayedAutomaticCaretWidths.Has(Key) && IsInteger(Value)
+        && Integer(Value) == this.DisplayedAutomaticCaretWidths[Key]){
+        Value := ""
+      }
+      Values[Key] := Value
+    }
     Values["VimJJInterval"] := this.Obj["VimJJInterval"].Value
     Values["VimDisableUnused"] := this.Obj["VimDisableUnused"].Text
     Values["VimIconCheckInterval"] := this.Obj["VimIconCheckInterval"].Value
@@ -159,6 +190,7 @@ class VimSetting Extends VimGui{
     Values := VimSettingSchema.NormalizeValues(
       this.Vim.Conf, Values, this.Vim.GroupDel)
     this.Vim.SetValues(Values)
+    this.UpdateCaretWidthGuiValues(Values)
   }
 
   OK(Obj, Info){
