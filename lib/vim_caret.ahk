@@ -2,7 +2,9 @@ class VimCaret{
   __New(Vim){
     this.Vim := Vim
     this.OriginalWidth := this.GetCaretWidth()
+    ; True once this script has changed the system caret width
     this.Changed := false
+    ; Do not leave the thick caret behind when the script ends
     OnExit(ObjBindMethod(this, "OnScriptExit"))
   }
 
@@ -10,25 +12,16 @@ class VimCaret{
     if (this.Vim.Conf["VimChangeCaretWidth"]["val"] == 0){
       return
     }
-    CurrentWidth := this.GetCaretWidth()
-    if (CurrentWidth == ""){
-      return
-    }
     if (this.OriginalWidth == ""){
-      this.OriginalWidth := CurrentWidth
+      this.OriginalWidth := this.GetCaretWidth()
+      if (this.OriginalWidth == ""){
+        return
+      }
     }
-
     IsWideMode := this.Vim.State.IsCurrentVimMode("Vim_Normal")
       || this.Vim.State.StrIsInCurrentVimMode("Visual")
     Width := this.Vim.GetVal(IsWideMode ? "VimCaretWidthThick" : "VimCaretWidthThin")
-    if (Width == ""){
-      Width := this.GetAutomaticWidth(IsWideMode)
-    }
-
-    if (CurrentWidth != Width && this.SetCaretWidth(Width)){
-      this.Changed := Width != this.OriginalWidth
-      this.Refocus()
-    }
+    this.SetCaretWidth(Width == "" ? this.GetAutomaticWidth(IsWideMode) : Width)
   }
 
   GetAutomaticWidth(IsWideMode){
@@ -39,25 +32,19 @@ class VimCaret{
     return IsWideMode ? OriginalWidth : 1
   }
 
+  ; Revert the caret width changed by SetCaret
   Restore(DoRefocus := true){
     if (!this.Changed){
       return
     }
-    if (this.GetCaretWidth() == this.OriginalWidth){
-      this.Changed := false
-    } else if (this.SetCaretWidth(this.OriginalWidth)){
-      this.Changed := false
-      if (DoRefocus){
-        this.Refocus()
-      }
-    }
+    this.SetCaretWidth(this.OriginalWidth, DoRefocus)
   }
 
   OnScriptExit(ExitReason, ExitCode){
     this.Restore(false)
   }
 
-  ; Returns the current system caret width, or "" if it cannot be read.
+  ; Returns the current caret width of the system, or "" if it can not be read
   GetCaretWidth(){
     SPI_GETCARETWIDTH := 0x2006
     CARETWIDTH := Buffer(4, 0)
@@ -67,12 +54,30 @@ class VimCaret{
     return NumGet(CARETWIDTH, 0, "UInt")
   }
 
-  SetCaretWidth(Width){
+  SetCaretWidth(Width, DoRefocus := true){
+    ; Changing the caret width and refocusing are heavy,
+    ; do nothing if the system already uses the requested width
+    if (this.GetCaretWidth() == Width){
+      if (Width == this.OriginalWidth){
+        this.Changed := false
+      }
+      return true
+    }
+    CARETWIDTH := Width
+    ; SPI := SystemParametersInfo
     SPI_SETCARETWIDTH := 0x2007
-    SPIF_SENDCHANGE := 0x02
     SPIF_UPDATEINIFILE := 0x01
-    return DllCall("SystemParametersInfo", "UInt", SPI_SETCARETWIDTH, "UInt", 0
-      , "Ptr", Width, "UInt", SPIF_UPDATEINIFILE | SPIF_SENDCHANGE, "Int")
+    SPIF_SENDCHANGE := 0x02
+    fWinIni := SPIF_UPDATEINIFILE | SPIF_SENDCHANGE
+    if !DllCall("SystemParametersInfo", "UInt", SPI_SETCARETWIDTH, "UInt", 0, "Ptr", CARETWIDTH, "UInt", fWinIni){
+      return false
+    }
+    this.Changed := Width != this.OriginalWidth
+    ; Switch focus to another window and back to update caret Width
+    if (DoRefocus){
+      this.Refocus()
+    }
+    return true
   }
 
   Refocus(){
