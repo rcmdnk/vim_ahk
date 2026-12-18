@@ -195,9 +195,10 @@ class VimCaret{
   SetCaretWidth(Width){
     SPI_SETCARETWIDTH := 0x2007
     SPIF_SENDCHANGE := 0x02
-    ; Do not save temporary Vim widths to the user's Windows profile.
+    SPIF_UPDATEINIFILE := 0x01
+    ; Preserve the original setter behavior; the recovery record protects the baseline.
     return DllCall("SystemParametersInfo", "UInt", SPI_SETCARETWIDTH, "UInt", 0
-      , "UInt", Width, "UInt", SPIF_SENDCHANGE, "Int")
+      , "Ptr", Width, "UInt", SPIF_UPDATEINIFILE | SPIF_SENDCHANGE, "Int")
   }
 
   Refocus(){
