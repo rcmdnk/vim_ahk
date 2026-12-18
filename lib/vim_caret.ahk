@@ -74,11 +74,7 @@ class VimCaret{
       || this.Vim.State.StrIsInCurrentVimMode("Visual")
     Width := this.Vim.GetVal(IsWideMode ? "VimCaretWidthThick" : "VimCaretWidthThin")
     if (Width == ""){
-      if (this.OriginalWidth < 5){
-        Width := IsWideMode ? 10 : this.OriginalWidth
-      } else {
-        Width := IsWideMode ? this.OriginalWidth : 1
-      }
+      Width := this.GetAutomaticWidth(IsWideMode)
     }
     if (CurrentWidth == Width){
       return false
@@ -96,6 +92,20 @@ class VimCaret{
     }
     this.LastWidth := Width
     return true
+  }
+
+  GetAutomaticWidth(IsWideMode){
+    OriginalWidth := this.OriginalWidth
+    if (OriginalWidth == ""){
+      OriginalWidth := this.GetCaretWidth()
+      if (OriginalWidth == ""){
+        OriginalWidth := 1
+      }
+    }
+    if (OriginalWidth < 5){
+      return IsWideMode ? 10 : OriginalWidth
+    }
+    return IsWideMode ? OriginalWidth : 1
   }
 
   Restore(DoRefocus := true){
