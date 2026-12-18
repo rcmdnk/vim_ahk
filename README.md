@@ -132,6 +132,7 @@ All of them can also be changed from the settings GUI.
 |VimCtrlBracketNormalDirect|If 1, Ctrl-[ enters normal mode even while IME is converting. If 0, Ctrl-[ behaves as ESC while IME is converting.|1|
 |VimSendCtrlBracketNormal|If 1, a short Ctrl-[ press sends Ctrl-[ in normal mode.|0|
 |VimLongCtrlBracketNormal|If 1, short and long press behavior of Ctrl-[ is swapped.|0|
+|VimArrowKeys|If 1, plain arrow keys act as `h/j/k/l` in Vim motion modes. Insert mode is unchanged.|0|
 |VimChangeCaretWidth|If 1, caret width changes by mode (thick in normal/visual, thin in insert).|0|
 |VimRestoreIME|If 1, IME status is saved in insert mode and restored when returning to insert mode.|1|
 |VimJJ|If 1, `jj` enters normal mode from insert mode.|0|
@@ -317,7 +318,7 @@ If using a custom two-letter hotkey to enter the normal mode, the two letters mu
 
 |Key/Commands|Function|
 |:----------:|:-------|
-|h/j/k/l|Left/Down/Up/Right.|
+|h/j/k/l|Left/Down/Up/Right. Enable **Use arrow keys as h/j/k/l** on the **Keys** tab to use plain arrow keys for the same motions, including counts and operator motions.|
 |0/$| Move to the start/end of the line.|
 |Ctrl-a/Ctrl-e|Move to the start/end of the line (Emacs-like).|
 |^| Move to the starting non-whitespace character of the line.|
