@@ -207,9 +207,11 @@ set these variables before `Vim := VimAhk(A_LineFile)`.
 >
 > The original Windows width is restored when this option is disabled or vim_ahk exits.
 > If vim_ahk is forcibly closed, the next launch attempts to restore it before changing
-> the width again. If the width is still wrong, exit vim_ahk and adjust **Text cursor
-> thickness** in **Settings > Accessibility > Text cursor** (**Ease of Access > Text cursor**
-> on Windows 10).
+> the width again.
+>
+> If the caret is thinner or thicker than expected, exit vim_ahk and adjust the
+> **Text cursor thickness** slider in **Settings > Accessibility > Text cursor**
+> (on Windows 10: **Settings > Ease of Access > Text cursor**).
 
 ## GUI Option Setting Window
 
