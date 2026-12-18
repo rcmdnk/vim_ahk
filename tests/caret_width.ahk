@@ -34,18 +34,19 @@ CheckWidth(Caret, Expected, Label){
 }
 
 Vim := SmokeVim()
-Caret := SmokeCaret(Vim)
-Original := Caret.GetCaretWidth()
+SystemCaret := SmokeCaret(Vim)
+Original := SystemCaret.GetCaretWidth()
+Caret := SystemCaret
 Status := 0
 try {
   if (Original == ""){
     throw Error("Could not read the Windows caret width")
   }
   for Baseline in [3, 7] {
-    Caret.Restore(false)
-    if !Caret.SetCaretWidth(Baseline){
+    if !SystemCaret.SetCaretWidth(Baseline){
       throw Error("Could not set test baseline")
     }
+    Caret := SmokeCaret(Vim)
     Thin := Baseline < 5 ? Baseline : 1
     Thick := Baseline < 5 ? 10 : Baseline
     Vim.Mode := "Vim_Insert"
@@ -59,7 +60,11 @@ try {
     CheckWidth(Caret, Thin, "Return to Insert from " Baseline)
     Vim.Mode := "Vim_Normal"
     Caret.SetCaret()
-    Caret.Restore(false)
+    if (Baseline == 3){
+      Caret.Restore(false)
+    } else {
+      Caret.OnScriptExit("Exit", 0)
+    }
     CheckWidth(Caret, Baseline, "Restore from Normal")
   }
   FileAppend("Caret mode changes and restoration passed." Chr(10), "*")
