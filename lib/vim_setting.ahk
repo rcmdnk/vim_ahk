@@ -40,6 +40,14 @@ class VimSetting Extends VimGui{
       x := (InStr(k, "Direct") or InStr(k, "Long") or InStr(k, "Send")) ? "30" : "10"
       this.AddConf("Checkbox", k, "XS+" x " Y+6", this.Vim.GetDescription(k), True)
       this.Obj[k].Value := this.Vim.GetVal(k)
+      if (k == "VimChangeCaretWidth"){
+        this.AddConf("Text", "VimCaretWidthThin", "X+10 YP+2")
+        this.AddConf("Edit", "VimCaretWidthThin", "X+4 YP-3 W36 Number Limit2"
+          , this.Vim.GetVal("VimCaretWidthThin"), True)
+        this.AddConf("Text", "VimCaretWidthThick", "X+8 YP+3")
+        this.AddConf("Edit", "VimCaretWidthThick", "X+4 YP-3 W36 Number Limit2"
+          , this.Vim.GetVal("VimCaretWidthThick"), True)
+      }
     }
     this.AddConf("Text", "VimJJInterval", "XS+10 Y+15")
     this.AddConf("Edit", "VimJJInterval", "XS+10 Y+5 W70")
@@ -124,6 +132,8 @@ class VimSetting Extends VimGui{
       this.Obj[k].Value := Values[k]
     }
     this.Obj["VimTwoLetter"].Value := StrReplace(Values["VimTwoLetter"], this.Vim.GroupDel, "`n", 0, , -1)
+    this.Obj["VimCaretWidthThin"].Value := Values["VimCaretWidthThin"]
+    this.Obj["VimCaretWidthThick"].Value := Values["VimCaretWidthThick"]
     this.Obj["VimJJInterval"].Value := Values["VimJJInterval"]
     this.Obj["VimDisableUnused"].Value := Values["VimDisableUnused"]
     this.Obj["VimIconCheckInterval"].Value := Values["VimIconCheckInterval"]
@@ -149,6 +159,8 @@ class VimSetting Extends VimGui{
       Values[k] := this.Obj[k].Value
     }
     Values["VimTwoLetter"] := this.Obj["VimTwoLetter"].Value
+    Values["VimCaretWidthThin"] := this.Obj["VimCaretWidthThin"].Value
+    Values["VimCaretWidthThick"] := this.Obj["VimCaretWidthThick"].Value
     Values["VimJJInterval"] := this.Obj["VimJJInterval"].Value
     Values["VimDisableUnused"] := this.Obj["VimDisableUnused"].Text
     Values["VimIconCheckInterval"] := this.Obj["VimIconCheckInterval"].Value

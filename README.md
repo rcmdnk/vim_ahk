@@ -204,6 +204,9 @@ set these variables before `Vim := VimAhk(A_LineFile)`.
 > vim_ahk uses your Windows caret width as one of its two mode widths. If it is below 5,
 > it is the thin width and 10 is the thick width. Otherwise, 1 is the thin width
 > and your Windows width is the thick width.
+> To override either width, enter 1–20 pixels in **Thin** or **Thick** next to the checkbox
+> on the **Keys** tab. Leave either field blank to keep its automatic value. The new
+> widths are used the next time the caret is updated.
 >
 > The original Windows width is restored when this option is disabled or vim_ahk exits.
 > If vim_ahk is forcibly closed, the next launch attempts to restore it before changing

@@ -34,6 +34,12 @@ class VimSettingSchema {
     this.Add(Schema, "VimChangeCaretWidth", 0, "Mode keys", "boolean"
       , "Change to thick text caret when in normal mode"
       , "If checked, caret width changes by mode (thick in normal/visual, thin in insert).`nIt may not work in all applications and can briefly change window focus.")
+    this.Add(Schema, "VimCaretWidthThin", "", "Mode keys", "optional-integer"
+      , "Thin", "Thin caret width in pixels (1–20). Leave blank for automatic."
+      , 0, 1, 20)
+    this.Add(Schema, "VimCaretWidthThick", "", "Mode keys", "optional-integer"
+      , "Thick", "Thick caret width in pixels (1–20). Leave blank for automatic."
+      , 0, 1, 20)
     this.Add(Schema, "VimRestoreIME", 1, "Mode keys", "boolean"
       , "Restore IME status at entering the insert mode"
       , "If checked, IME status is saved in insert mode and restored when returning to insert mode.")
@@ -297,7 +303,10 @@ class VimSettingSchema {
       }
       throw ValueError(Setting["description"] " must be 0 or 1.")
     }
-    if (Kind == "integer") {
+    if (Kind == "optional-integer" && Trim(Value) == "") {
+      return ""
+    }
+    if (Kind == "integer" || Kind == "optional-integer") {
       if !IsInteger(Value) {
         throw ValueError(Setting["description"] " requires an integer.")
       }

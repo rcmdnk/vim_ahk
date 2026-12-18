@@ -72,10 +72,13 @@ class VimCaret{
 
     IsWideMode := this.Vim.State.IsCurrentVimMode("Vim_Normal")
       || this.Vim.State.StrIsInCurrentVimMode("Visual")
-    if (this.OriginalWidth < 5){
-      Width := IsWideMode ? 10 : this.OriginalWidth
-    } else {
-      Width := IsWideMode ? this.OriginalWidth : 1
+    Width := this.Vim.GetVal(IsWideMode ? "VimCaretWidthThick" : "VimCaretWidthThin")
+    if (Width == ""){
+      if (this.OriginalWidth < 5){
+        Width := IsWideMode ? 10 : this.OriginalWidth
+      } else {
+        Width := IsWideMode ? this.OriginalWidth : 1
+      }
     }
     if (CurrentWidth == Width){
       return false
