@@ -3,13 +3,9 @@ SET AHKPath=C:\Program Files\AutoHotkey
 REM Takes a simple optional command parameter, /t, which starts testing before build.
 SET Param1=%1
 
-if "%Param1%"=="/t" (
-  start /w "%AHKPath%\v2\Autohotkey.exe" tests/run_vimahk_tests.ahk -quiet
-  REM Return code from above (0 if tests all pass) is stored in %errorlevel%
-  if %errorlevel% neq 0 (
-      echo Tests failed.
-      exit /b %errorlevel%
-  )
+if /i "%Param1%"=="/t" (
+  call "%~dp0tests\run_tests.bat"
+  if errorlevel 1 exit /b 1
 )
 if exist vim_ahk rmdir /s /q vim_ahk
 mkdir vim_ahk
