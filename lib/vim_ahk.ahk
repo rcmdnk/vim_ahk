@@ -144,12 +144,12 @@ class VimAhk{
   }
 
   Setup(){
-    this.Caret.ConfigureWidths()
     SetTitleMatchMode(this.GetVal("VimSetTitleMatchMode"))
     SetTitleMatchMode(this.GetVal("VimSetTitleMatchModeFS"))
     this.SetConfiguredGroups()
     this.State.SetStatusCheck()
     this.SetGroup()
+    this.Caret.ConfigureWidths()
     this.VimHotkey.Set()
     if (this.GetVal("VimChangeCaretWidth") == 0){
       this.Caret.Restore()
