@@ -31,6 +31,9 @@ class VimSettingSchema {
     this.Add(Schema, "VimLongCtrlBracketNormal", 0, "Mode keys", "boolean"
       , "Long press Ctrl-[ to enter the normal mode"
       , "If checked, short and long press behavior of Ctrl-[ is swapped.`nEnable Ctrl-[ to enter normal mode first.")
+    this.Add(Schema, "VimArrowKeys", 0, "Mode keys", "boolean"
+      , "Use arrow keys as h/j/k/l"
+      , "When enabled, plain arrow keys act as h/j/k/l in modes that support those motions. Insert mode is unchanged.")
     this.Add(Schema, "VimChangeCaretWidth", 0, "Mode keys", "boolean"
       , "Change to thick text caret when in normal mode"
       , "If checked, caret width changes by mode (thick in normal/visual, thin in insert).`nIt may not work in all applications and can briefly change window focus.")

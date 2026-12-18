@@ -10,10 +10,13 @@ AssertEqual(Actual, Expected, Label){
 try {
   Schema := VimSettingSchema.Build("", ",")
   Values := VimSettingSchema.Values(Schema)
+  AssertEqual(Values["VimArrowKeys"], 0, "Arrow motions are opt-in")
+  Values["VimArrowKeys"] := "1"
 
   Values["VimCaretWidthThin"] := " "
   Values["VimCaretWidthThick"] := "20"
   Normalized := VimSettingSchema.NormalizeValues(Schema, Values, ",")
+  AssertEqual(Normalized["VimArrowKeys"], 1, "Arrow motions can be enabled")
   AssertEqual(Normalized["VimCaretWidthThin"], "", "Blank width stays automatic")
   AssertEqual(Normalized["VimCaretWidthThick"], 20, "Maximum width is accepted")
   AssertEqual(Type(Normalized["VimCaretWidthThick"]), "Integer", "Width has integer type")

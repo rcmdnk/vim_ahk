@@ -51,4 +51,10 @@ Enter::
   Vim.Move.Repeat("j")
   Vim.Move.Move("^")
 }
+; Use the keyboard hook so arrows sent by a motion do not trigger it again.
+#HotIf Vim.IsVimGroup() and Vim.State.StrIsInCurrentVimMode("Vim_") and Vim.GetVal("VimArrowKeys")
+$Left::Vim.Move.Repeat("h")
+$Down::Vim.Move.Repeat("j")
+$Up::Vim.Move.Repeat("k")
+$Right::Vim.Move.Repeat("l")
 #HotIf
