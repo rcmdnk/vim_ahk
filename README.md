@@ -266,6 +266,16 @@ The initial state is insert mode. Press `ESC` or `Ctrl-[` to enter normal mode.
 In normal mode, press `i` to return to insert mode.
 
 Press `v` for character-wise visual mode and `V` for line-wise visual mode.
+Press the same key again to exit visual mode, or use the other key to switch modes.
+Switching from character-wise to line-wise starts a new line selection at the caret;
+it does not keep the original character selection.
+
+In Normal mode, `Ctrl-v` sends `Ctrl-b` to the active application and enters
+character-wise visual mode. This can invoke native rectangular selection in
+applications that use `Ctrl-b` for it, such as TeraPad. It is not a general
+Vim-style block selection: apps that bind `Ctrl-b` to something else (for example,
+bold) will use their own shortcut. In Visual mode, `Ctrl-v` has no vim_ahk binding
+and can still paste in applications such as OneNote.
 
 Press `:` to enter command mode with save/quit commands.
 
@@ -300,7 +310,7 @@ If using a custom two-letter hotkey to enter the normal mode, the two letters mu
 |Key/Commands|Function|
 |:----------:|:-------|
 |i/I/a/A/o/O|Enter insert mode (cursor/start of line/next char/end of line/new line below/new line above).|
-|v/V/Ctrl-v|Enter visual mode (character-wise/line-wise/block-like behavior).|
+|v / V|Enter character-wise / line-wise visual mode.|
 |:|Enter command-line mode.|
 
 ### Move
@@ -367,6 +377,7 @@ y/d/c + move command combinations are also available.
 |Key/Commands|Function|
 |:----------:|:-------|
 |ESC/Ctrl-[| Enter the normal mode.|
+|v / V|Exit the current character-wise / line-wise mode, or switch to the other one.|
 |Move command| Most move commands in the normal mode are available.|
 |y/d/x/c|Copy/Cut/Cut/Cut+insert (`d` = `x`).|
 |Y/D/X/C|Move to end of line, then Copy/Cut/Cut/Cut+insert (`D` = `X`).|
