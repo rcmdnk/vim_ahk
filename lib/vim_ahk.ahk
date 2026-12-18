@@ -86,6 +86,7 @@ class VimAhk{
     for Key, Value in Values {
       this.Conf[Key]["val"] := Value
     }
+    this.Caret.ConfigureWidths()
   }
 
   GetDefault(Key){

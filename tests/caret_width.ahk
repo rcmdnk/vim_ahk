@@ -47,6 +47,7 @@ try {
       throw Error("Could not set test baseline")
     }
     Caret := SmokeCaret(Vim)
+    Caret.ConfigureWidths()
     Thin := Baseline < 5 ? Baseline : 1
     Thick := Baseline < 5 ? 10 : Baseline
     Vim.Mode := "Vim_Insert"
@@ -66,6 +67,22 @@ try {
       Caret.OnScriptExit("Exit", 0)
     }
     CheckWidth(Caret, Baseline, "Restore from Normal")
+
+    Vim.Widths["VimCaretWidthThin"] := 2
+    Vim.Widths["VimCaretWidthThick"] := 12
+    Caret.ConfigureWidths()
+    Vim.Mode := "Vim_Insert"
+    Caret.SetCaret()
+    CheckWidth(Caret, 2, "Configured thin width")
+    Vim.Mode := "Vim_Normal"
+    Caret.SetCaret()
+    CheckWidth(Caret, 12, "Configured thick width")
+    Vim.Widths["VimCaretWidthThin"] := ""
+    Vim.Widths["VimCaretWidthThick"] := ""
+    Caret.ConfigureWidths()
+    Caret.SetCaret()
+    CheckWidth(Caret, Thick, "Clearing override restores automatic width")
+    Caret.Restore(false)
   }
   FileAppend("Caret mode changes and restoration passed." Chr(10), "*")
 } catch Error as Err {

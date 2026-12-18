@@ -8,20 +8,23 @@ class VimCaret{
     OnExit(ObjBindMethod(this, "OnScriptExit"))
   }
 
-  SetCaret(Mode:=""){
-    if (this.Vim.Conf["VimChangeCaretWidth"]["val"] == 0){
-      return
-    }
+  ConfigureWidths(){
     if (this.OriginalWidth == ""){
       this.OriginalWidth := this.GetCaretWidth()
-      if (this.OriginalWidth == ""){
-        return
-      }
+    }
+    Thin := this.Vim.GetVal("VimCaretWidthThin")
+    Thick := this.Vim.GetVal("VimCaretWidthThick")
+    this.ThinWidth := Thin == "" ? this.GetAutomaticWidth(false) : Thin
+    this.ThickWidth := Thick == "" ? this.GetAutomaticWidth(true) : Thick
+  }
+
+  SetCaret(Mode:=""){
+    if (this.Vim.Conf["VimChangeCaretWidth"]["val"] == 0 || this.OriginalWidth == ""){
+      return
     }
     IsWideMode := this.Vim.State.IsCurrentVimMode("Vim_Normal")
       || this.Vim.State.StrIsInCurrentVimMode("Visual")
-    Width := this.Vim.GetVal(IsWideMode ? "VimCaretWidthThick" : "VimCaretWidthThin")
-    this.SetCaretWidth(Width == "" ? this.GetAutomaticWidth(IsWideMode) : Width)
+    this.SetCaretWidth(IsWideMode ? this.ThickWidth : this.ThinWidth)
   }
 
   GetAutomaticWidth(IsWideMode){
