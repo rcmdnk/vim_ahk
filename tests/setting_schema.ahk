@@ -49,8 +49,9 @@ try {
 
   Warnings := []
   VimSettingSchema.RepairExclusiveGroups(Schema, Values, ",", Warnings)
-  AssertEqual(Values["VimShiftEnter"], "ahk_exe demo.exe", "Startup keeps the first group")
-  AssertEqual(Values["VimCtrlEnter"], "ahk_exe different.exe", "Startup removes only the conflict")
+  ; AutoHotkey Map iterates these keys by name, so VimCtrlEnter is first.
+  AssertEqual(Values["VimCtrlEnter"], "AHK_EXE DEMO.EXE,ahk_exe different.exe", "Startup keeps the first group")
+  AssertEqual(Values["VimShiftEnter"], "", "Startup removes the duplicate from the later group")
   AssertEqual(Warnings.Length, 1, "Group conflict produces one warning")
   VimSettingSchema.ValidateExclusiveGroups(Schema, Values, ",")
 
